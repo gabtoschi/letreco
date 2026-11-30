@@ -1,6 +1,27 @@
+:root {
+  --background: #f4f3f1;
+  --alpha: 0.65;
+  --black: #252525;
+  --overlay: rgba(255, 255, 255, 0.5);
+
+  --success: #51b36e;
+  --success-disabled: rgb(from var(--success) r g b / var(--alpha));
+  --failure: #943e3c;
+  --failure-disabled: rgb(from var(--failure) r g b / var(--alpha));
+  --almost: #c79c2e;
+  --almost-disabled: rgb(from var(--almost) r g b / var(--alpha));
+
+  --success-cb: #2271b2;
+  --success-cb-disabled: rgb(from var(--success-cb) r g b / var(--alpha));
+  --failure-cb: #1d1d1d;
+  --failure-cb-disabled: rgb(from var(--failure-cb) r g b / var(--alpha));
+  --almost-cb: #d55e00;
+  --almost-cb-disabled: rgb(from var(--almost-cb) r g b / var(--alpha));
+}
+
 body {
   font-family: 'Signika Negative', sans-serif;
-  background-color: #f4f3f1;
+  background-color: var(--background);
 }
 
 * {

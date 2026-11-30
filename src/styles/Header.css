@@ -1,6 +1,6 @@
 .header-button {
-  background-color: #f4f3f1;
-  border: solid 1px #252525;
+  background-color: var(--background);
+  border: solid 1px var(--black);
 
   font-size: 150%;
   padding: 5px;
@@ -12,25 +12,25 @@
 }
 
 .letter-green {
-  color: #51b36e;
+  color: var(--success);
 }
 
 .letter-green.colorblind {
-  color: #2271B2;
+  color: var(--success-cb);
 }
 
 .letter-red {
-  color: #943e3c;
+  color: var(--failure);
 }
 
 .letter-red.colorblind {
-  color: #1d1d1d;
+  color: var(--failure-cb);
 }
 
 .letter-yellow {
-  color: #c79c2e;
+  color: var(--almost);
 }
 
 .letter-yellow.colorblind {
-  color: #D55E00;
+  color: var(--almost-cb);
 }

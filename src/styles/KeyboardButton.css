@@ -1,5 +1,5 @@
 .keyboard-button {
-  border: solid 1px #252525;
+  border: solid 1px var(--black);
   font-size: 16px;
 }
 
@@ -14,53 +14,53 @@
 }
 
 .right {
-  background-color: #51b36e;
-  color: #f4f3f1;
+  background-color: var(--success);
+  color: var(--background);
 }
 
 .right.colorblind {
-  background-color: #2271B2;
+  background-color: var(--success-cb);
 }
 
 .right:disabled {
-  background-color: rgba(81, 179, 110, 0.65);
+  background-color: var(--success-disabled);
 }
 
 .right.colorblind:disabled {
-  background-color: rgba(34, 113, 178, 0.65);
+  background-color: var(--success-cb-disabled);
 }
 
 .wrong {
-  background-color: #943e3c;
-  color: #f4f3f1;
+  background-color: var(--failure);
+  color: var(--background);
 }
 
 .wrong.colorblind {
-  background-color: #1d1d1d;
+  background-color: var(--failure-cb);
 }
 
 .wrong:disabled {
-  background-color: rgba(148, 62, 60, 0.65);
+  background-color: var(--failure-disabled);
 }
 
 .wrong.colorblind:disabled {
-  background-color: rgba(29, 29, 29, 0.65);
+  background-color: var(--failure-cb-disabled);
 }
 
 .displaced {
-  background-color: #c79c2e;
-  color: #f4f3f1;
+  background-color: var(--almost);
+  color: var(--background);
 }
 
 .displaced.colorblind {
-  background-color: #D55E00;
+  background-color: var(--almost-cb);
 }
 
 .displaced:disabled {
-  background-color: rgba(199, 156, 46, 0.65)
+  background-color: var(--almost-disabled);
 }
 
 .displaced.colorblind:disabled {
-  background-color: rgba(213, 94, 0, 0.65);
+  background-color: var(--almost-cb-disabled);
 }
 

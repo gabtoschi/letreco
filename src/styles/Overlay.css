@@ -10,7 +10,7 @@
   right: 0;
   bottom: 0;
 
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: var(--overlay);
   z-index: 2;
 }
 
@@ -19,8 +19,8 @@
 }
 
 .overlay {
-  background-color: #f4f3f1;
-  border: 1px solid #252525;
+  background-color: var(--background);
+  border: 1px solid var(--black);
 }
 
 @media (min-width: 992px) {

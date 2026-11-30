@@ -9,10 +9,12 @@ function GuessLetterView(props: GuessLetterViewProps) {
   const className = "letter-wrapper rounded d-flex justify-content-center align-items-center "
     + props.state
     + ( !!props.marginRight ? ' me-2' : '' )
-    + ( isColorblindModeActive ? ' colorblind': '' );
+    + ( isColorblindModeActive ? ' colorblind': '' )
+    + ( props.showCursor ? ' cursor': '' )
+    + ( props.onCursorClick ? ' clickable': '' );
 
   return (
-    <div className={className}>
+    <div onClick={props.onCursorClick} className={className}>
       {props.letter}
     </div>
   );

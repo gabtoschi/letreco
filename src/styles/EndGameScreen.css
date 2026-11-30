@@ -4,17 +4,17 @@
 }
 
 .win-text {
-  color: #51b36e;
+  color: var(--success);
 }
 
 .win-text.colorblind {
-  color: #2271B2;
+  color: var(--success-cb);
 }
 
 .lose-text {
-  color: #943e3c;
+  color: var(--failure);
 }
 
 .lose-text.colorblind {
-  color: #D55E00;
+  color: var(--almost-cb);
 }

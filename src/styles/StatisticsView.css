@@ -3,11 +3,11 @@
 }
 
 .graph-bar {
-  background-color: #51b36e;
-  color: #f4f3f1;
+  background-color: var(--success);
+  color: var(--background);
   font-weight: bolder;
 }
 
 .graph-bar.colorblind {
-  background-color: #2271B2;
+  background-color: var(--success-cb);
 }

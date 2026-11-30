@@ -13,6 +13,11 @@ export interface GuessLetter {
   state: GuessLetterState;
 }
 
+export interface GameCursor {
+  guess: number;
+  letter: number;
+}
+
 export interface DailyWord {
   edition: string;
   date: string;
@@ -46,4 +51,5 @@ export interface SavedDailyGame {
   guesses: GuessLetter[][];
   winState: GameWinState;
   letterStates: KeyboardLetterStates;
+  cursor: GameCursor;
 }

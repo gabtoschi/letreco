@@ -1,22 +1,10 @@
-import { GuessLetter, GuessListProps } from "../models";
-import { completeArray } from "../utils";
-import { GUESS_LIST_SIZE, WORD_SIZE } from "./Game";
+import { GuessListProps } from "../models";
 import GuessLetterView from "./GuessLetterView";
 
-const completeList = (guesses: GuessLetter[][]) => {
-  return [
-    ...guesses, ...Array(GUESS_LIST_SIZE - guesses.length).fill([]),
-  ].map(
-    (guess, index) => completeArray<GuessLetter>(
-      guess,
-      WORD_SIZE,
-      {letter: '', state: (index === guesses.length - 1 ? 'typing' : 'disabled')}
-    ),
-  );
-}
-
 function GuessList(props: GuessListProps) {
-  const allGuesses = completeList(props.guesses)
+  const { guesses, cursor, onCursorClick } = props;
+
+  const allGuesses = guesses
     .map((guess, guessIndex) => {
       return (
         <div
@@ -26,9 +14,10 @@ function GuessList(props: GuessListProps) {
           {guess.map((letter, letterIndex) => (
             <GuessLetterView
               key={guessIndex + '-' + letterIndex}
-              letter={letter.letter}
-              state={letter.state}
+              {...letter}
               marginRight={letterIndex !== guess.length - 1}
+              showCursor={guessIndex === cursor.guess && letterIndex === cursor.letter}
+              onCursorClick={letter.state === 'typing' ? () => onCursorClick(letterIndex) : undefined }
             />
           ))}
         </div>

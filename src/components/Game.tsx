@@ -1,14 +1,11 @@
 import { useContext, useEffect, useMemo, useState } from 'react';
 import { useLocalStorage } from '../hooks/useLocalStorage';
 import { GuessDistributionKeys, StatisticsContext } from '../hooks/useStatistics';
-import { DailyWord, GuessLetter, GuessLetterState, GuessValidationResult, KeyboardButtonStates, KeyboardLetterStates, SavedDailyGame } from '../models';
-import { getDailyWord, getLast, getToday, wordList } from '../utils';
+import { DailyWord, GameCursor, GuessLetter, GuessLetterState, GuessValidationResult, KeyboardButtonStates, KeyboardLetterStates, SavedDailyGame } from '../models';
+import { getDailyWord, getToday, wordList, GUESS_LIST_SIZE, WORD_SIZE, createEmptyGuessList, cloneArray } from '../utils';
 import EndGameScreen from './EndGameScreen';
 import GuessList from './GuessList';
 import Keyboard from './Keyboard';
-
-export const WORD_SIZE = 5;
-export const GUESS_LIST_SIZE = 6;
 
 export const KEY_BACKSPACE = 'Backspace';
 export const KEY_ENTER = 'Enter';
@@ -19,9 +16,10 @@ export const GAME_END_DELAY = 0.8 * 1000;
 export const SAVED_GAME_KEY = 'savedGame';
 export const SAVED_GAME_INIT: SavedDailyGame = {
   date: getToday(),
-  guesses: [[]],
+  guesses: createEmptyGuessList(),
   winState: { isGameEnded: false, isGameWon: false },
   letterStates: {},
+  cursor: { guess: 0, letter: 0 },
 }
 
 const BUTTON_STATES_INIT: KeyboardButtonStates = {
@@ -30,13 +28,11 @@ const BUTTON_STATES_INIT: KeyboardButtonStates = {
   enter: false,
 }
 
-const updateKeyboardButtonStates = (guesses: GuessLetter[][]): KeyboardButtonStates => {
-  const lastGuess = getLast(guesses || [[]]);
-
+const updateKeyboardButtonStates = (cursor: GameCursor): KeyboardButtonStates => {
   return {
-    letters: lastGuess.length < WORD_SIZE,
-    back: lastGuess.length > 0,
-    enter: lastGuess.length === WORD_SIZE,
+    letters: cursor.guess < GUESS_LIST_SIZE && cursor.letter < WORD_SIZE,
+    back: cursor.guess < GUESS_LIST_SIZE && cursor.letter > 0,
+    enter: cursor.guess < GUESS_LIST_SIZE && cursor.letter === WORD_SIZE,
   }
 }
 
@@ -44,11 +40,11 @@ function Game() {
   const [statistics, setStatistics] = useContext(StatisticsContext);
 
   const [{
-    date: savedDate, guesses, winState, letterStates,
+    date: savedDate, guesses, winState, letterStates, cursor,
   }, setSavedGame] = useLocalStorage(SAVED_GAME_KEY, SAVED_GAME_INIT);
 
   const [buttonStates, setButtonStates] = useState<KeyboardButtonStates>(
-    updateKeyboardButtonStates(guesses)
+    updateKeyboardButtonStates(cursor)
   );
 
   if (savedDate !== getToday()) {
@@ -60,10 +56,8 @@ function Game() {
 
   const dailyWord = useMemo<DailyWord>(() => getDailyWord(), []);
 
-
   const updateStatistics = (isGameWon: boolean, guessesAmount: number) => {
     const newStreak = isGameWon ? statistics.currentStreak + 1 : 0;
-    console.log(newStreak);
 
     const guessResult = (isGameWon ? guessesAmount.toString() : 'X') as GuessDistributionKeys;
 
@@ -77,19 +71,29 @@ function Game() {
     });
   }
 
-  const updateLastGuess = (newGuess: GuessLetter[]): GuessLetter[][] => {
-    return [...guesses.slice(0, guesses.length - 1), newGuess];
+  const updateGuessLetter = (oldGuesses: GuessLetter[][], newLetter: string, cursor: GameCursor) => {
+    const updatedGuesses = cloneArray<GuessLetter[]>(oldGuesses);
+    updatedGuesses[cursor.guess][cursor.letter].letter = newLetter;
+    return updatedGuesses;
   }
 
-  const isLastGuessInWordList = (): boolean => {
-    const lastGuessWord = getLast(guesses)
+  const updateGuessState = (oldGuesses: GuessLetter[][], newState: GuessLetterState, index: number) => {
+    if (index === GUESS_LIST_SIZE) return oldGuesses;
+
+    const updatedGuesses = cloneArray<GuessLetter[]>(oldGuesses);
+    updatedGuesses[index].forEach(letter => letter.state = newState);
+    return updatedGuesses;
+  }
+
+  const isCurrentGuessInWordList = (): boolean => {
+    const lastGuessWord = guesses[cursor.guess]
       .map(guess => guess.letter)
       .join('');
 
     return wordList.includes(lastGuessWord);
   }
 
-  const updateLetterState = (states: KeyboardLetterStates, letter: string, newState: GuessLetterState) => {
+  const updateKeyboardLetterState = (states: KeyboardLetterStates, letter: string, newState: GuessLetterState) => {
     if (states[letter]) {
       if (states[letter] === 'right') return;
       if (states[letter] === 'displaced' && newState === 'wrong') return;
@@ -98,8 +102,8 @@ function Game() {
     states[letter] = newState;
   }
 
-  const validateLastGuess = (): GuessValidationResult => {
-    const lastGuess = getLast(guesses);
+  const validateCurrentGuess = (): GuessValidationResult => {
+    const currentGuess = guesses[cursor.guess];
     const dailyWordLetters = dailyWord.word.split('');
 
     const missingLetters = [];
@@ -110,10 +114,10 @@ function Game() {
     let isRightGuess = false;
 
     for (let i = 0; i < WORD_SIZE; i++) {
-      const letterState = lastGuess[i].letter === dailyWordLetters[i] ? 'right' : 'wrong';
+      const letterState = currentGuess[i].letter === dailyWordLetters[i] ? 'right' : 'wrong';
 
       validatedGuess.push({
-        letter: lastGuess[i].letter,
+        letter: currentGuess[i].letter,
         state: letterState,
       });
 
@@ -136,7 +140,7 @@ function Game() {
     }
 
     for (const guessLetter of validatedGuess) {
-      updateLetterState(newLetterStates, guessLetter.letter, guessLetter.state);
+      updateKeyboardLetterState(newLetterStates, guessLetter.letter, guessLetter.state);
     }
 
     return {
@@ -144,75 +148,106 @@ function Game() {
     };
   }
 
+  const handleCursorClick = (index: number) => {
+    const updatedCursor: GameCursor = {
+      guess: cursor.guess,
+      letter: index,
+    };
+
+    setSavedGame({ cursor: updatedCursor });
+    setButtonStates(updateKeyboardButtonStates(updatedCursor));
+  }
+
   const handleKeyboardLetter = (letter: string) => {
     if (winState.isGameEnded) return;
 
-    const updatedGuesses = updateLastGuess([...getLast(guesses), { letter, state: 'typing' }]);
+    const updatedGuesses = updateGuessState(updateGuessLetter(guesses, letter, cursor), 'typing', cursor.guess);
 
-    setSavedGame({ guesses: updatedGuesses });
-    setButtonStates(updateKeyboardButtonStates(updatedGuesses));
+    const updatedCursor: GameCursor = {
+      guess: cursor.guess,
+      letter: cursor.letter + 1,
+    }
+
+    setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
+    setButtonStates(updateKeyboardButtonStates(updatedCursor));
   }
 
   const handleKeyboardBack = () => {
     if (winState.isGameEnded) return;
 
-    const lastGuess = getLast(guesses);
-    const newGuess: GuessLetter[] = lastGuess
-      .slice(0, lastGuess.length - 1)
-      .map(oldGuess => ({ letter: oldGuess.letter, state: 'typing' }) as GuessLetter);
+    if (cursor.letter === WORD_SIZE || guesses[cursor.guess][cursor.letter].letter === '') { // empty cell, delete previous letter, move cursor previous
+      const updatedCursor: GameCursor = { ...cursor, letter: cursor.letter - 1 };
+      const updatedGuesses = updateGuessState(updateGuessLetter(guesses, '', updatedCursor), 'typing', cursor.guess);
 
-    const updatedGuesses = updateLastGuess(newGuess);
+      setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
+      setButtonStates(updateKeyboardButtonStates(updatedCursor));
 
-    setSavedGame({ guesses: updatedGuesses });
-    setButtonStates(updateKeyboardButtonStates(updatedGuesses));
+    } else { // full cell, delete current letter, keep cursor
+      const updatedGuesses = updateGuessState(updateGuessLetter(guesses, '', cursor), 'typing', cursor.guess);
+
+      setSavedGame({ guesses: updatedGuesses });
+    }
   }
 
   const handleKeyboardEnter = () => {
     if (winState.isGameEnded) return;
 
-    if (!isLastGuessInWordList()) {
-      const newGuess = getLast(guesses)
-        .map(guess => ({ letter: guess.letter, state: 'wordlistError' }) as GuessLetter);
-
-      const updatedGuesses = updateLastGuess(newGuess);
+    if (!isCurrentGuessInWordList()) {
+      const updatedGuesses = updateGuessState(guesses, 'wordlistError', cursor.guess);
 
       setSavedGame({ guesses: updatedGuesses });
-      setButtonStates(updateKeyboardButtonStates(updatedGuesses));
+      setButtonStates(updateKeyboardButtonStates(cursor));
 
       return;
     }
 
-    const { validatedGuess, letterStates: newLetterStates, isRightGuess } = validateLastGuess();
+    const { validatedGuess, letterStates: newLetterStates, isRightGuess } = validateCurrentGuess();
 
-    if (guesses.length === GUESS_LIST_SIZE || isRightGuess) {
-      const updatedGuesses = updateLastGuess(validatedGuess);
+    if (cursor.guess === GUESS_LIST_SIZE - 1 || isRightGuess) {
+      const updatedGuesses = updateGuessState(guesses, 'typing', cursor.guess + 1);
+      updatedGuesses[cursor.guess] = validatedGuess;
+
+      const updatedCursor: GameCursor = {
+        guess: cursor.guess + 1,
+        letter: 0,
+      }
 
       setSavedGame({
         guesses: updatedGuesses,
+        cursor: updatedCursor,
         letterStates: newLetterStates,
+        winState: { isGameEnded: true, isGameWon: isRightGuess },
       });
 
-      setButtonStates(updateKeyboardButtonStates(updatedGuesses));
+      setButtonStates(updateKeyboardButtonStates(updatedCursor));
 
       setTimeout(() => {
         setSavedGame({
           guesses: updatedGuesses,
           letterStates: newLetterStates,
-          winState: { isGameEnded: true, isGameWon: isRightGuess }
+          winState: { isGameEnded: true, isGameWon: isRightGuess },
         });
 
-        updateStatistics(isRightGuess, updatedGuesses.length);
+        updateStatistics(isRightGuess, cursor.guess + 1);
         setIsEndGameScreenOpen(true);
       }, GAME_END_DELAY);
 
     } else {
-      const updatedGuesses = [...updateLastGuess(validatedGuess), []];
+      const updatedGuesses = updateGuessState(guesses, 'typing', cursor.guess + 1);
+      updatedGuesses[cursor.guess] = validatedGuess;
+
+      const updatedCursor: GameCursor = {
+        guess: cursor.guess + 1,
+        letter: 0,
+      }
 
       setSavedGame({
         guesses: updatedGuesses,
+        cursor: updatedCursor,
         letterStates: newLetterStates,
       });
-      setButtonStates(updateKeyboardButtonStates(updatedGuesses));
+
+      setButtonStates(updateKeyboardButtonStates(updatedCursor));
     }
   }
 
@@ -258,6 +293,8 @@ function Game() {
       <div className='mb-4'>
         <GuessList
           guesses={guesses}
+          cursor={cursor}
+          onCursorClick={handleCursorClick}
         />
       </div>
 

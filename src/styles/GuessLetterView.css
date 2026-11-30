@@ -1,5 +1,5 @@
 .letter-wrapper {
-  border: 2px solid #252525;
+  border: 2px solid var(--black);
   width: 48px;
   height: 40px;
 
@@ -8,57 +8,65 @@
 }
 
 .typing {
-  border: 3px solid #252525;
-  background-color: #f4f3f1;
-  color: #252525;
+  border: 3px solid var(--black);
+  background-color: var(--background);
+  color: var(--black);
 }
 
 .disabled {
-  border: 1px solid #252525;
-  background-color: #f4f3f1;
-  color: #252525;
+  border: 1px solid var(--black);
+  background-color: var(--background);
+  color: var(--black);
 }
 
 .wrong {
-  border: 1px solid #252525;
-  background-color: #943e3c;
-  color: #f4f3f1;
+  border: 1px solid var(--black);
+  background-color: var(--failure);
+  color: var(--background);
 }
 
 .wrong.colorblind {
-  background-color: #1d1d1d;
+  background-color: var(--failure-cb);
 }
 
 .right {
-  border: 1px solid #252525;
-  background-color: #51b36e;
-  color: #f4f3f1;
+  border: 1px solid var(--black);
+  background-color: var(--success);
+  color: var(--background);
 }
 
 .right.colorblind {
-  background-color: #2271B2;
+  background-color: var(--success-cb);
   border-radius: 1rem !important;
 }
 
 .displaced {
-  border: 1px solid #252525;
-  background-color: #c79c2e;
-  color: #f4f3f1 !important;
+  border: 1px solid var(--black);
+  background-color: var(--almost);
+  color: var(--background) !important;
 }
 
 .displaced.colorblind {
-  background-color: #D55E00;
+  background-color: var(--almost-cb);
   border-radius: 1rem !important;
   border-style: dashed;
   border-width: 3px;
 }
 
 .wordlistError {
-  border: 3px solid #943e3c;
-  background-color: #f4f3f1;
-  color: #252525;
+  border: 3px solid var(--failure);
+  background-color: var(--background);
+  color: var(--black);
 }
 
 .wordlistError.colorblind {
-  border: 3px solid #D55E00;
+  border: 3px solid var(--almost-cb);
+}
+
+.cursor {
+  border-bottom-width: 6px;
+}
+
+.clickable {
+  cursor: pointer;
 }
