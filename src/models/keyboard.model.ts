@@ -20,14 +20,12 @@ export interface KeyboardProps {
   letterStates: KeyboardLetterStates;
 }
 
-export type KeyboardButtonIcon = 'back' | 'enter';
-
 export interface KeyboardButtonProps {
   elementKey: string;
   onClick: () => void;
 
   label?: string;
-  icon?: KeyboardButtonIcon;
+  icon?: JSX.Element;
 
   enabled: boolean;
   isLetter?: boolean;

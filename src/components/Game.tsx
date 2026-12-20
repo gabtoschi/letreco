@@ -32,7 +32,7 @@ const updateKeyboardButtonStates = (cursor: GameCursor): KeyboardButtonStates =>
   return {
     letters: cursor.guess < GUESS_LIST_SIZE && cursor.letter < WORD_SIZE,
     back: cursor.guess < GUESS_LIST_SIZE && cursor.letter > 0,
-    enter: cursor.guess < GUESS_LIST_SIZE && cursor.letter === WORD_SIZE,
+    enter: cursor.guess < GUESS_LIST_SIZE && cursor.letter === WORD_SIZE - 1,
   }
 }
 
@@ -165,7 +165,7 @@ function Game() {
 
     const updatedCursor: GameCursor = {
       guess: cursor.guess,
-      letter: cursor.letter + 1,
+      letter: cursor.letter === WORD_SIZE - 1 ? cursor.letter : cursor.letter + 1,
     }
 
     setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });

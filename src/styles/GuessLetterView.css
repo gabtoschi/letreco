@@ -1,10 +1,10 @@
 .letter-wrapper {
-  border: 2px solid var(--black);
   width: 48px;
-  height: 40px;
+  height: 48px;
 
-  font-size: 20px;
-  font-weight: bolder;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 24px;
+  font-weight: bold;
 }
 
 .typing {
@@ -14,53 +14,49 @@
 }
 
 .disabled {
-  border: 1px solid var(--black);
+  border: 3px solid var(--grey);
   background-color: var(--background);
-  color: var(--black);
+  color: var(--grey);
 }
 
 .wrong {
-  border: 1px solid var(--black);
   background-color: var(--failure);
   color: var(--background);
-}
 
-.wrong.colorblind {
-  background-color: var(--failure-cb);
+  &.colorblind {
+    background-color: var(--failure-cb);
+  }
 }
 
 .right {
-  border: 1px solid var(--black);
   background-color: var(--success);
   color: var(--background);
-}
 
-.right.colorblind {
-  background-color: var(--success-cb);
-  border-radius: 1rem !important;
+  &.colorblind {
+    background-color: var(--success-cb);
+  }
 }
 
 .displaced {
-  border: 1px solid var(--black);
   background-color: var(--almost);
   color: var(--background) !important;
-}
 
-.displaced.colorblind {
-  background-color: var(--almost-cb);
-  border-radius: 1rem !important;
-  border-style: dashed;
-  border-width: 3px;
+  &.colorblind {
+    background-color: var(--almost-cb);
+    border-radius: 1rem !important;
+    border-style: dashed;
+    border-width: 3px;
+  }
 }
 
 .wordlistError {
   border: 3px solid var(--failure);
-  background-color: var(--background);
-  color: var(--black);
-}
+  color: var(--failure);
 
-.wordlistError.colorblind {
-  border: 3px solid var(--almost-cb);
+  &.colorblind {
+    border: 3px solid var(--failure-cb);
+    color: var(--failure-cb);
+  }
 }
 
 .cursor {

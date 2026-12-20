@@ -1,66 +1,78 @@
 .keyboard-button {
   border: solid 1px var(--black);
-  font-size: 16px;
+  border-radius: 6px;
+  background-color: var(--background);
 }
 
 .letter-button {
-  width: 8%;
+  width: 7.5%;
   height: 40px;
+  border-color: var(--grey);
+  font-size: 20px;
+  font-weight: bold;
 }
 
 .action-button {
   padding: 5px;
-  width: 20%;
+  width: 30%;
+
+  &:disabled {
+    color: var(--grey);
+    border-color: var(--grey);
+  }
 }
 
 .right {
   background-color: var(--success);
-  color: var(--background);
-}
+  color: var(--white);
+  border-width: 0px;
 
-.right.colorblind {
-  background-color: var(--success-cb);
-}
+  &:disabled {
+    background-color: var(--success-disabled);
+  }
 
-.right:disabled {
-  background-color: var(--success-disabled);
-}
+  &.colorblind {
+    background-color: var(--success-cb);
 
-.right.colorblind:disabled {
-  background-color: var(--success-cb-disabled);
+    &:disabled {
+      background-color: var(--success-cb-disabled);
+    }
+  }
 }
 
 .wrong {
   background-color: var(--failure);
-  color: var(--background);
-}
+  color: var(--white);
+  border-width: 0px;
 
-.wrong.colorblind {
-  background-color: var(--failure-cb);
-}
+  &:disabled {
+    background-color: var(--failure-disabled);
+  }
 
-.wrong:disabled {
-  background-color: var(--failure-disabled);
-}
+  &.colorblind {
+    background-color: var(--failure-cb);
 
-.wrong.colorblind:disabled {
-  background-color: var(--failure-cb-disabled);
+    &:disabled {
+      background-color: var(--failure-cb-disabled);
+    }
+  }
 }
 
 .displaced {
   background-color: var(--almost);
-  color: var(--background);
-}
+  color: var(--white);
+  border-width: 0px;
 
-.displaced.colorblind {
-  background-color: var(--almost-cb);
-}
+  &:disabled {
+    background-color: var(--almost-disabled);
+  }
 
-.displaced:disabled {
-  background-color: var(--almost-disabled);
-}
+  &.colorblind {
+    background-color: var(--almost-cb);
 
-.displaced.colorblind:disabled {
-  background-color: var(--almost-cb-disabled);
+    &:disabled {
+      background-color: var(--almost-cb-disabled);
+    }
+  }
 }
 

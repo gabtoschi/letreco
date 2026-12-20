@@ -1,3 +1,5 @@
+import IconBackspace from '../icons/IconBackspace';
+import IconCheck from '../icons/IconCheck';
 import { KeyboardProps } from '../models';
 import KeyboardButton from './KeyboardButton';
 
@@ -18,7 +20,7 @@ function Keyboard(props: KeyboardProps) {
         enabled={props.buttonStates.letters && props.enabled}
         isLetter={true}
         stateClass={props.letterStates[letter]}
-        extraClasses={index !== letterLine.length - 1 ? 'me-2' : ''}
+        extraClasses={index !== letterLine.length - 1 ? 'me-1' : ''}
       />
     ));
 
@@ -35,7 +37,7 @@ function Keyboard(props: KeyboardProps) {
       <div className='mb-3 d-flex justify-content-center'>
         <KeyboardButton
           elementKey='back'
-          icon='back'
+          icon={<IconBackspace />}
           onClick={() => props.onBackPress()}
           enabled={props.buttonStates.back && props.enabled}
           isAction={true}
@@ -44,7 +46,7 @@ function Keyboard(props: KeyboardProps) {
 
         <KeyboardButton
           elementKey='enter'
-          icon='enter'
+          icon={<IconCheck />}
           onClick={() => props.onEnterPress()}
           enabled={props.buttonStates.enter && props.enabled}
           isAction={true}

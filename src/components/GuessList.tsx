@@ -25,9 +25,7 @@ function GuessList(props: GuessListProps) {
     });
 
   return (
-    <div>
-      <div>{allGuesses}</div>
-    </div>
+    <>{allGuesses}</>
   );
 }
 
