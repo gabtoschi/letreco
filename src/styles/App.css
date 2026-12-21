@@ -1,5 +1,36 @@
 .app-container {
+  display: flex;
+  justify-content: center;
+}
+
+.button-desktop-container {
+  flex-grow: 1;
+
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  padding-top: 80px;
+
+  &.buttons-left {
+    align-items: flex-end;
+  }
+
+  &.buttons-right {
+    align-items: flex-start;
+  }
+}
+
+.button-desktop {
+  width: 80%;
+  max-width: 300px;
+  font-weight: bold;
+}
+
+.game-container {
   max-width: 500px;
-  margin-left: auto;
-  margin-right: auto;
+}
+
+.icon {
+  display: flex;
 }

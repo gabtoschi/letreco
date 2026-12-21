@@ -7,23 +7,68 @@ import {
 } from "../hooks/useGlobalSettings";
 import { StatisticsContext, useStatistics } from "../hooks/useStatistics";
 import IframeError from "./IframeError";
+import { OverlayContext, useOverlay } from "../hooks/useOverlay";
+import HowToPlayScreen from "./HowToPlayScreen";
+import { StatisticsScreen } from "./StatisticsScreen";
+import SettingsScreen from "./SettingsScreen";
+import IconQuestionMark from "../icons/IconQuestionMark";
+import Button from "./Button";
+import IconBarChart from "../icons/IconBarChart";
+import IconSettings from "../icons/IconSettings";
+import IconLightbulb from "../icons/IconLightbulb";
+import IconInfo from "../icons/IconInfo";
+import IconInstagram from "../icons/IconInstagram";
+import { INSTAGRAM_URL } from "../utils";
 
 function App() {
   const globalSettings = useGlobalSettings();
   const statistics = useStatistics();
 
+  const overlay = useOverlay();
+  const [openOverlay, setOpenOverlay] = overlay;
+  const closeOverlay = () => setOpenOverlay(null);
+
+  const leftDesktopButtons = [
+    {label: 'Como jogar', icon: <IconQuestionMark />, onClick: () => setOpenOverlay('howToPlay')},
+    {label: 'Estatísticas', icon: <IconBarChart />, onClick: () => setOpenOverlay('statistics')},
+    {label: 'Configurações', icon: <IconSettings />, onClick: () => setOpenOverlay('settings')},
+  ];
+
+  const rightDesktopButtons = [
+    {label: 'Novidades', icon: <IconLightbulb />, onClick: () => setOpenOverlay(null)},
+    {label: 'Sobre o Letreco', icon: <IconInfo />, onClick: () => setOpenOverlay(null)},
+    {label: 'Siga no Instagram', icon: <IconInstagram />, onClick: () => window.open(INSTAGRAM_URL, '_blank')},
+  ];
+
+
   const isOnIframe = window.top !== window.self;
   if (isOnIframe) return (<IframeError />)
 
   return (
-    <StatisticsContext.Provider value={statistics}>
-      <GlobalSettingsContext.Provider value={globalSettings}>
-        <div className="app-container">
-          <Header />
-          <Game />
-        </div>
-      </GlobalSettingsContext.Provider>
-    </StatisticsContext.Provider>
+    <OverlayContext.Provider value={overlay}>
+      <StatisticsContext.Provider value={statistics}>
+        <GlobalSettingsContext.Provider value={globalSettings}>
+          <div className="app-container">
+            <div className="d-none d-lg-flex button-desktop-container buttons-left">
+              {leftDesktopButtons.map((item) => (<Button className="button-desktop" {...item} />))}
+            </div>
+
+            <div className="game-container">
+              <Header />
+              <Game />
+            </div>
+
+            <div className="d-none d-lg-flex button-desktop-container buttons-right">
+              {rightDesktopButtons.map((item) => (<Button className="button-desktop" {...item} />))}
+            </div>
+          </div>
+
+          {openOverlay === 'howToPlay' && <HowToPlayScreen handleCloseScreen={closeOverlay} />}
+          {openOverlay === 'statistics' && <StatisticsScreen handleCloseScreen={closeOverlay} />}
+          {openOverlay === 'settings' && <SettingsScreen handleCloseScreen={closeOverlay} />}
+        </GlobalSettingsContext.Provider>
+      </StatisticsContext.Provider>
+    </OverlayContext.Provider>
   );
 }
 

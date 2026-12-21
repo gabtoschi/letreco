@@ -1,3 +1,9 @@
 .styled-button {
-  border: solid 1px var(--black);
+  border: solid 1px var(--grey);
+  color: var(--black);
+  background-color: var(--background);
+  border-radius: 10px;
+
+  display: flex;
+  gap: 12px;
 }

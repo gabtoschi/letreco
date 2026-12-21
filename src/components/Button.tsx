@@ -1,13 +1,14 @@
 import { ButtonProps } from "../models";
 import '../styles/Button.css';
+import Icon from "./Icon";
 
 function Button(props: ButtonProps) {
   return (
     <button
-      className={'styled-button rounded px-2 py-1 ' + (props.className || '')}
+      className={'styled-button p-2 ' + (props.className || '')}
       onClick={props.onClick}
     >
-      {props.label}
+      {props.icon && <Icon icon={props.icon} />} {props.label}
     </button>
   );
 }

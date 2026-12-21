@@ -1,72 +1,49 @@
 import '../styles/Header.css';
-import { BsFillBarChartLineFill, BsFillGearFill, BsQuestionLg, BsTwitter } from "react-icons/bs"
-import HowToPlayScreen from './HowToPlayScreen';
-import { useContext, useState } from 'react';
-import SettingsScreen from './SettingsScreen';
-import { GlobalSettingsContext } from '../hooks/useGlobalSettings';
-import { StatisticsScreen } from './StatisticsScreen';
-
-const APP_NAME = 'LETRECO';
-const TWITTER_URL = 'https://twitter.com/meuletreco';
+import { useContext } from 'react';
+import Icon from './Icon';
+import IconQuestionMark from '../icons/IconQuestionMark';
+import IconInstagram from '../icons/IconInstagram';
+import { OverlayContext } from '../hooks/useOverlay';
+import IconBarChart from '../icons/IconBarChart';
+import IconMenu from '../icons/IconMenu';
+import { INSTAGRAM_URL } from '../utils';
 
 function Header() {
-  const [{isColorblindModeActive}] = useContext(GlobalSettingsContext);
-
-  const [isHowToPlayOpen, setIsHowToPlayOpen] = useState(false);
-  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [isStatisticsOpen, setIsStatisticsOpen] = useState(false);
+  const [_, setOpenOverlay] = useContext(OverlayContext);
 
   return (
     <div className="mt-3 mb-4 d-flex align-items-center justify-content-around">
-      {isHowToPlayOpen &&
-        <HowToPlayScreen
-          handleCloseScreen={() => setIsHowToPlayOpen(false)}
-        />
-      }
-
-      {isSettingsOpen &&
-        <SettingsScreen
-          handleCloseScreen={() => setIsSettingsOpen(false)}
-        />
-      }
-
-      {isStatisticsOpen &&
-        <StatisticsScreen
-          handleCloseScreen={() => setIsStatisticsOpen(false)}
-        />
-      }
-
-      <div className='d-flex'>
+      <div className='d-flex d-lg-none'>
         <button
-          className='header-button rounded d-flex align-items-center justify-content-center py-2 me-2'
-          onClick={() => setIsHowToPlayOpen(true)}
+          className='header-button d-flex align-items-center justify-content-center me-2'
+          onClick={() => setOpenOverlay('howToPlay')}
         >
-          <BsQuestionLg />
+          <Icon icon={<IconQuestionMark />} />
         </button>
 
         <button
-          className='header-button rounded d-flex align-items-center justify-content-center py-2'
-          onClick={() => window.open(TWITTER_URL, '_blank')}
+          className='header-button d-flex align-items-center justify-content-center'
+          onClick={() => setOpenOverlay('statistics')}
         >
-          <BsTwitter />
+          <Icon icon={<IconBarChart />} />
         </button>
       </div>
 
-      <img className='app-logo' alt="Letreco" src="letreco/brand/letreco-logo.png" />
+      <img className='app-logo mt-2 mb-2' alt="Letreco" src="letreco/brand/letreco-logo.png" />
 
-      <div className='d-flex'>
+      <div className='d-flex d-lg-none'>
         <button
-          className='header-button rounded d-flex align-items-center justify-content-center py-2 me-2'
-          onClick={() => setIsStatisticsOpen(true)}
+          className='header-button d-flex align-items-center justify-content-center me-2'
+          onClick={() => window.open(INSTAGRAM_URL, '_blank')}
         >
-          <BsFillBarChartLineFill />
+          <Icon icon={<IconInstagram />} />
         </button>
 
         <button
-          className='header-button rounded d-flex align-items-center justify-content-center py-2'
-          onClick={() => setIsSettingsOpen(true)}
+          className='header-button d-flex align-items-center justify-content-center'
+          onClick={() => setOpenOverlay('hamburger')}
         >
-          <BsFillGearFill />
+          <Icon icon={<IconMenu />} />
         </button>
       </div>
 

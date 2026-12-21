@@ -1,9 +1,11 @@
 .header-button {
   background-color: var(--background);
-  border: solid 1px var(--black);
+  border: solid 2px var(--grey);
+  border-radius: 10px;
+  color: var(--black);
 
   font-size: 150%;
-  padding: 5px;
+  padding: 7px;
 }
 
 .app-logo {
