@@ -1,10 +1,14 @@
 :root {
+  --montserrat: 'Montserrat', sans-serif;
+  --roboto: 'Roboto', sans-serif;
+
   --background: #FFFCF2;
   --alpha: 0.65;
   --white: #FFFFFF;
   --black: #332D2A;
   --grey: #998E88;
-  --overlay: rgba(255, 255, 255, 0.5);
+
+  --overlay-border: #DADADA;
 
   --success: #4BAF66;
   --success-disabled: rgb(from var(--success) r g b / var(--alpha));
@@ -22,7 +26,7 @@
 }
 
 body {
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--roboto);
   background-color: var(--background);
 }
 

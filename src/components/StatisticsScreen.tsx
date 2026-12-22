@@ -3,23 +3,15 @@ import Overlay from "./Overlay";
 import '../styles/SettingsScreen.css';
 import { StatisticsView } from "./StatisticsView";
 import Button from "./Button";
+import IconBarChart from "../icons/IconBarChart";
 
 export function StatisticsScreen({
   handleCloseScreen,
 }: OverlayScreenProps) {
 
-  return <Overlay content={
+  return <Overlay title="Estatísticas" icon={<IconBarChart />} content={
     <div className="content">
-      <div className="container">
-        <StatisticsView />
-      </div>
-
-      <div className="d-flex align-items-center justify-content-center">
-        <Button
-          onClick={handleCloseScreen}
-          label='FECHAR'
-        />
-      </div>
+      <StatisticsView />
     </div>
   }/>
 };

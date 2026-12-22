@@ -25,6 +25,7 @@
   width: 80%;
   max-width: 300px;
   font-weight: bold;
+  font-family: var(--montserrat);
 }
 
 .game-container {

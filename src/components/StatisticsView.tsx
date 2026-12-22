@@ -2,6 +2,11 @@ import { useContext, useEffect, useState } from "react";
 import { GlobalSettingsContext } from "../hooks/useGlobalSettings";
 import { GuessDistributionKeys, StatisticsContext } from "../hooks/useStatistics";
 import '../styles/StatisticsView.css';
+import Icon from "./Icon";
+import IconToday from "../icons/IconToday";
+import IconTrophy from "../icons/IconTrophy";
+import IconReplay from "../icons/IconReplay";
+import IconStarReplay from "../icons/IconStarReplay";
 
 const COUNTDOWN_SECOND = 1000;
 const DISTRIBUTION_FIXED_WIDTH = 12;
@@ -64,64 +69,64 @@ export function StatisticsView() {
   })
 
   return (
-    <div>
-      <h3 className="text-center">estatísticas</h3>
+    <div className="statistics-view">
 
-      <div className="row text-center">
-        <div className="col-3 d-flex flex-column">
-          <h4>{ allGames }</h4>
-          <span className='data-label'>letrecos jogados</span>
+      <div className="statistics-row">
+        <div className="statistics-item">
+          <span className="statistics-value"><Icon icon={<IconToday />}/> <h4>{ allGames }</h4></span>
+          <span>Letrecos jogados</span>
         </div>
 
-        <div className="col-3 d-flex flex-column">
-          <h4>{ wonPercentageStr }</h4>
-          <span className='data-label'>de vitória no jogo</span>
-        </div>
-
-        <div className="col-3 d-flex flex-column">
-          <h4>{ currentStreak }</h4>
-          <span className='data-label'>sequência atual</span>
-        </div>
-
-        <div className="col-3 d-flex flex-column">
-          <h4>{ maxStreak }</h4>
-          <span className='data-label'>maior sequência</span>
+        <div className="statistics-item">
+          <span className="statistics-value"><Icon icon={<IconTrophy />}/> <h4>{ wonPercentageStr }</h4></span>
+          <span>de vitória no jogo</span>
         </div>
       </div>
 
-      <div className="row mt-4">
-        <div className="col-7">
-          <div className="w-100 h-100">
-            <p className="text-center mb-1">distribuição das partidas</p>
+      <div className="statistics-row">
+        <div className="statistics-item">
+          <span className="statistics-value"><Icon icon={<IconReplay />}/> <h4>{ currentStreak }</h4></span>
+          <span>sequência atual</span>
+        </div>
 
-            {
-              distributionKeys.map((key, index) => (
+        <div className="statistics-item">
+          <span className="statistics-value"><Icon icon={<IconStarReplay />}/> <h4>{ maxStreak }</h4></span>
+          <span>maior sequência</span>
+        </div>
+      </div>
+
+      <div className="w-100 h-100">
+        <h5 className="mt-4"><b>Distribuição das tentativas por partida</b></h5>
+        <p>Quantas vezes você usou cada quantidade de tentativas para acertar a palavra do dia desde que você começou a jogar o Letreco.</p>
+
+        <div className="graph">
+          {
+            distributionKeys.map((key) => (
+              <div
+                key={key}
+                className='d-flex'
+              >
+                <span className="graph-num me-1">{key}</span>
                 <div
-                  key={key}
-                  className={'d-flex ' + (index !== distributionKeys.length - 1 ? 'mb-1' : '')}
+                  className={
+                    'h-100 px-2 graph-bar d-flex justify-content-end'
+                    + (isColorblindModeActive ? ' colorblind' : '')
+                  }
+                  style={{
+                    width: `${DISTRIBUTION_FIXED_WIDTH + getVariableWidth(distribution[key])}%`,
+                  }}
                 >
-                  <span className="me-1">{key}</span>
-                  <div
-                    className={
-                      'h-100 px-2 graph-bar d-flex justify-content-end'
-                      + (isColorblindModeActive ? ' colorblind' : '')
-                    }
-                    style={{
-                      width: `${DISTRIBUTION_FIXED_WIDTH + getVariableWidth(distribution[key])}%`,
-                    }}
-                  >
-                    <span>{distribution[key]}</span>
-                  </div>
+                  <span>{distribution[key]}</span>
                 </div>
-              ))
-            }
-          </div>
+              </div>
+            ))
+          }
         </div>
+      </div>
 
-        <div className="col-5 d-flex flex-column text-center justify-content-center">
-          <span>próximo letreco em:</span>
-          <h4>{ countdown }</h4>
-        </div>
+      <div className="d-flex text-center flex-column justify-content-center">
+        <span>O próximo Letreco começa em</span>
+        <h4>{ countdown }</h4>
       </div>
     </div>
   );

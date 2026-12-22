@@ -1,13 +1,58 @@
-.data-label {
-  line-height: 1.25rem;
+.graph {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 36px;
 }
 
 .graph-bar {
   background-color: var(--success);
   color: var(--background);
   font-weight: bolder;
+  border-radius: 4px;
 }
 
 .graph-bar.colorblind {
   background-color: var(--success-cb);
 }
+
+.graph-num {
+  width: 16px;
+}
+
+.statistics-view {
+  .statistics-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .statistics-item {
+    flex-grow: 1;
+    border: solid 2px var(--grey);
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .statistics-value {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 8px;
+
+    * {
+      font-weight: 700;
+      margin: 0;
+    }
+
+    svg {
+      color: var(--grey);
+    }
+  }
+}
+

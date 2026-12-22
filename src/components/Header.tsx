@@ -29,7 +29,7 @@ function Header() {
         </button>
       </div>
 
-      <img className='app-logo mt-2 mb-2' alt="Letreco" src="letreco/brand/letreco-logo.png" />
+      <img className='app-logo mt-2 mb-2' alt="Letreco" src="letreco/brand/letreco-h.png" />
 
       <div className='d-flex d-lg-none'>
         <button

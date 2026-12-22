@@ -6,6 +6,11 @@ import { getRandomInt } from "../utils";
 import { GuessLetterState, OverlayScreenProps } from "../models";
 import { useContext } from "react";
 import { GlobalSettingsContext } from "../hooks/useGlobalSettings";
+import IconQuestionMark from "../icons/IconQuestionMark";
+import Icon from "./Icon";
+import IconStarSix from "../icons/IconStarSix";
+import IconNoAccents from "../icons/IconNoAccents";
+import IconChangeCircle from "../icons/IconChangeCircle";
 
 function GuessExample(props: {word: string, exampleState: GuessLetterState}) {
   const randomExample = getRandomInt(0, 5);
@@ -28,18 +33,28 @@ function HowToPlayScreen(props: OverlayScreenProps) {
   const [{isColorblindModeActive: colorblind}] = useContext(GlobalSettingsContext);
 
   return (
-    <Overlay content={
+    <Overlay title="Como jogar" icon={<IconQuestionMark />} content={
       <div className="content">
-        <h1 className="text-center">COMO JOGAR</h1>
+        <p>Todos os dias, uma nova palavra aparecerá no Letreco para você adivinhar.</p>
 
-        <p className="text-center">
-          Todos os dias, uma nova palavra aparecerá no Letreco para você adivinhar.<br/>
-          Você terá 6 tentativas. Cada uma delas deve ser uma palavra que exista.<br/>
-          Acentos e cedilha são ignorados, tanto nas tentativas, quanto na resposta.<br/>
-          Após chutar, as letras mudarão para indicar o quão perto você está da resposta.
-        </p>
+        <div className="icon-list">
+          <Icon size={28} icon={<IconStarSix />} />
+          <p>Você terá <b>6 tentativas</b>. Cada uma delas deve ser uma palavra que exista.</p>
+        </div>
 
-        <hr/>
+        <div className="icon-list">
+          <Icon size={28} icon={<IconNoAccents />} />
+          <p>Acentos e cedilha são ignorados, tanto nas tentativas, quanto na resposta.</p>
+        </div>
+
+        <div className="icon-list">
+          <Icon size={28} icon={<IconChangeCircle />} />
+          <p>Após chutar, as letras mudarão para indicar o quão perto você está da resposta.</p>
+        </div>
+
+        <br />
+
+        <h5><b>O que cada cor significa?</b></h5><br />
 
         <p className="text-center">Se uma letra ficar {colorblind ? 'redonda' : 'verde'}, ela está presente na palavra e na posição correta.</p>
         <div className="d-flex justify-content-center align-items-center mb-4">
@@ -55,21 +70,6 @@ function HowToPlayScreen(props: OverlayScreenProps) {
         <div className="d-flex justify-content-center align-items-center mb-4">
           <GuessExample word='FALHA' exampleState='wrong' />
         </div>
-
-        <p className="text-center credits">
-          criado por <a href="https://gabtoschi.com" target="_blank" rel="noreferrer">Gabriel Toschi</a><br/>
-          banco de palavras por <a href="https://pt-br.libreoffice.org/projetos/vero" target="_blank" rel="noreferrer">VERO</a><br/>
-          versão brasileira não-oficial do <a href="https://www.powerlanguage.co.uk/wordle/" target="_blank" rel="noreferrer">Wordle</a><br/>
-          powered by <a href="https://pt-br.reactjs.org/" target="_blank" rel="noreferrer">React</a>, <a href="https://getbootstrap.com/" target="_blank" rel="noreferrer">Bootstrap</a>, <a href="https://pages.github.com/" target="_blank" rel="noreferrer">GitHub Pages</a><br/>
-        </p>
-
-        <div className="d-flex align-items-center justify-content-center">
-          <Button
-            onClick={props.handleCloseScreen}
-            label='FECHAR'
-          />
-        </div>
-
       </div>
     } />
   )

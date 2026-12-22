@@ -6,3 +6,14 @@
 .credits {
   font-size: 13px;
 }
+
+.icon-list {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 16px;
+
+  p {
+    margin: 0;
+  }
+}
