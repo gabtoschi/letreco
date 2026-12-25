@@ -1,0 +1,31 @@
+.switch-wrapper {
+  width: 72px;
+  height: 36px;
+  cursor: pointer;
+
+  background-color: var(--background);
+  border: 1px solid var(--grey);
+  border-radius: 18px;
+  padding: 3px;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  &.on {
+    justify-content: flex-end;
+    background-color: var(--success);
+  }
+}
+
+.switch-circle {
+  width: 26px;
+  height: 26px;
+
+  background-color: var(--grey);
+  border-radius: 120px;
+
+  &.on {
+    background-color: var(--background);
+  }
+}

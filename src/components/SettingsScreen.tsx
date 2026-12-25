@@ -6,6 +6,14 @@ import { useContext, useState } from "react";
 import { GlobalSettingsContext } from "../hooks/useGlobalSettings";
 import { Statistics, StatisticsContext } from "../hooks/useStatistics";
 import { decodeExportedStatistics, exportStatistics } from "../utils/backup.util";
+import IconSettings from "../icons/IconSettings";
+import Switch from "./Switch";
+import IconUpload from "../icons/IconUpload";
+import Icon from "./Icon";
+import IconContentCopy from "../icons/IconContentCopy";
+import IconDownload from "../icons/IconDownload";
+import IconChevronRight from "../icons/IconChevronRight";
+import { StatisticsView } from "./StatisticsView";
 
 function SettingsScreen({
   handleCloseScreen,
@@ -15,112 +23,176 @@ function SettingsScreen({
   }, setGlobalSettings] = useContext(GlobalSettingsContext);
   const [statistics, setStatistics] = useContext(StatisticsContext);
 
+  const [isExportOpen, setIsExportOpen] = useState(false);
   const [hasExported, setHasExported] = useState(false);
-  const [hasImported, setHasImported] = useState(false);
+
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [importValue, setImportValue] = useState<string>('');
   const [importDraft, setImportDraft] = useState<Statistics | null>(null);
+  const [hasImported, setHasImported] = useState(false);
+
+  const [showError, setShowError] = useState(false);
+
+  const toggleReset = () => {
+    setImportValue('');
+    setImportDraft(null);
+    setHasExported(false);
+    setHasImported(false);
+    setShowError(false);
+  }
+
+  const toggleExport = () => {
+    setIsExportOpen(!isExportOpen);
+    setIsImportOpen(false);
+    toggleReset();
+  }
+
+  const toggleImport = () => {
+    setIsImportOpen(!isImportOpen);
+    setIsExportOpen(false);
+    toggleReset();
+  }
 
   const getActiveString = (isActive: boolean): string =>
-    (isActive ? 'ATIVADO' : 'DESATIVADO');
-  const getActiveButtonLabel = (isActive: boolean): string =>
-    (isActive ? 'DESATIVAR' : 'ATIVAR');
-  const getExportLabel = (): string =>
-    (hasExported ? 'Copiado para a área de transferência.' : 'Clique aqui para EXPORTAR seus dados.');
-
-  const getWins = (statistics: Statistics) => {
-    const d = statistics.distribution;
-    return d['1'] + d['2'] + d['3'] + d['4'] + d['5'] + d['6'];
-  }
+    (isActive ? 'ligado' : 'desligado');
 
   const exportData = () => {
     const exportMsg = exportStatistics(statistics);
     console.log(exportMsg);
     navigator.clipboard.writeText(exportMsg);
+
     setHasExported(true);
+    setIsExportOpen(false);
+
+    setTimeout(() => setHasExported(false), 5000);
   }
 
   const importData = (importMsg: string) => {
+    setShowError(false);
     const statistics = decodeExportedStatistics(importMsg);
 
     if (!statistics) {
-      setImportValue('Erro ao importar dados.');
+      setImportValue('');
+      setShowError(true);
+      setTimeout(() => setShowError(false), 3000);
       return;
     }
 
     setImportDraft(statistics);
   }
 
-  const cancelImport = () => {
-    setImportValue('');
-    setImportDraft(null);
-  }
-
   const confirmImport = () => {
     if (importDraft) setStatistics(importDraft);
     setHasImported(true);
+    setIsImportOpen(false);
+    setImportValue('');
+    setImportDraft(null);
+    setTimeout(() => setHasImported(false), 5000);
   }
 
-  return <Overlay content={
-    <div className="content text-center">
-      <h3>Modo daltônico</h3>
-      <p>Altera as cores das dicas. O modo está <b>{getActiveString(isColorblindModeActive)}</b>.</p>
-      <Button
-        label={getActiveButtonLabel(isColorblindModeActive)}
-        onClick={() => {setGlobalSettings({ isColorblindModeActive: !isColorblindModeActive })}}
-      />
+  return <Overlay title="Configurações" icon={<IconSettings />} content={
+    <div className="content">
+      <h5><b>Modos de cor</b></h5>
 
-      <hr/>
+      <div className="d-flex align-items-center justify-content-between mb-2">
+        <span>Modo escuro {getActiveString(isColorblindModeActive)}</span>
+        <Switch
+          state={isColorblindModeActive}
+          onClick={() => {setGlobalSettings({ isColorblindModeActive: !isColorblindModeActive })}}
+        />
+      </div>
 
-      <h3>Cópia de segurança do Letreco</h3>
+      <div className="d-flex align-items-center justify-content-between mb-4">
+        <span>Modo daltônico {getActiveString(isColorblindModeActive)}</span>
+        <Switch
+          state={isColorblindModeActive}
+          onClick={() => {setGlobalSettings({ isColorblindModeActive: !isColorblindModeActive })}}
+        />
+      </div>
+
+      <h5><b>Exportar e importar progresso</b></h5>
       <p>Salve seu progresso em uma mensagem para recuperar no futuro ou em outro dispositivo.</p>
 
-      {!hasImported && !importDraft && <div className="d-flex align-items-center justify-content-around gap-3">
-        <div>
-          <Button
-            label={getExportLabel()}
-            onClick={exportData}
-          />
+      <div className="d-flex align-items-center justify-content-between mt-4 mb-2">
+        <span>Exportar progresso</span>
+        <div
+          onClick={toggleExport}
+          className={`backup-toggle ${isExportOpen ? 'on' : ''}`}
+        >
+          <Icon icon={<IconUpload />} />
         </div>
+      </div>
 
-        <div className="flex-fill">
-          <textarea
-            className="w-100"
-            name="importValue"
-            placeholder="Cole aqui sua cópia de segurança..."
-            value={importValue}
-            onChange={e => setImportValue(e.target.value)}
-          />
+      {isExportOpen && <div className="d-flex justify-content-center">
+        <Button
+          className="bold-btn"
+          label="Copiar informações"
+          onClick={exportData}
+          icon={<IconContentCopy />}
+        />
+      </div>}
+
+      <div className="d-flex align-items-center justify-content-between mt-4 mb-2">
+        <span>Importar progresso</span>
+        <div
+          onClick={toggleImport}
+          className={`backup-toggle ${isImportOpen ? 'on' : ''}`}
+        >
+          <Icon icon={<IconDownload />} />
+        </div>
+      </div>
+
+      {isImportOpen && !importDraft && <div>
+        <textarea
+          className="w-100 import-input"
+          name="importValue"
+          placeholder="Cole a cópia de segurança aqui"
+          value={importValue}
+          onChange={e => setImportValue(e.target.value)}
+        />
+
+        <div className="d-flex justify-content-center mt-2">
           <Button
-            label="...e clique aqui para IMPORTAR seus dados."
+            className="bold-btn"
+            label="Importar"
             onClick={() => importData(importValue)}
+            icon={<IconChevronRight />}
           />
         </div>
       </div>}
 
       {!hasImported && importDraft && <div>
-        <h5>Deseja importar estes dados?</h5>
-        <div className="d-flex align-items-center justify-content-center gap-3">
-          <p><b>Sequência atual:</b> {importDraft.currentStreak}</p>
-          <p><b>Maior sequência:</b> {importDraft.maxStreak}</p>
-          <p><b>Partidas vencidas:</b> {getWins(importDraft)}</p>
-        </div>
+        <p className="mt-3 text-center"><b>Deseja importar estes dados?</b></p>
 
-        <div className="d-flex align-items-center justify-content-center gap-3">
-          <Button label="Cancelar" onClick={cancelImport} />
-          <Button label="CONFIRMAR" onClick={confirmImport} />
+        <StatisticsView
+          externalStats={importDraft}
+          hideDistribution={true}
+          hideCountdown={true}
+        />
+
+        <div className="d-flex justify-content-center mt-2">
+          <Button
+            className="bold-btn"
+            label="Sim, importar"
+            onClick={confirmImport}
+            icon={<IconChevronRight />}
+          />
         </div>
       </div>}
 
-      {hasImported && <p>Seus dados foram importados com sucesso!</p>}
+      {hasExported && <div className="feedback success">
+        <p><b>Conteúdo copiado para a área de transferência</b></p>
+        <span>Salve-o em um bloco de notas ou outro local seguro spanra copiar depois</span>
+      </div>}
 
-      <hr/>
+      {hasImported && <div className="feedback success">
+        <p><b>Dados importados com sucesso</b></p>
+        <span>Seu progresso importado agora está disponível nesse dispositivo</span>
+      </div>}
 
-      <div className="d-flex align-items-center justify-content-center">
-        <Button
-          onClick={handleCloseScreen}
-          label='FECHAR'
-        />
-      </div>
+      {showError && <div className="feedback failure">
+        <span><b>Algo deu errado, tente novamente</b></span>
+      </div>}
     </div>
   } />
 }

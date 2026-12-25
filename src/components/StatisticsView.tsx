@@ -1,12 +1,18 @@
 import { useContext, useEffect, useState } from "react";
 import { GlobalSettingsContext } from "../hooks/useGlobalSettings";
-import { GuessDistributionKeys, StatisticsContext } from "../hooks/useStatistics";
+import { GuessDistributionKeys, Statistics, StatisticsContext } from "../hooks/useStatistics";
 import '../styles/StatisticsView.css';
 import Icon from "./Icon";
 import IconToday from "../icons/IconToday";
 import IconTrophy from "../icons/IconTrophy";
 import IconReplay from "../icons/IconReplay";
 import IconStarReplay from "../icons/IconStarReplay";
+
+export interface StatisticsViewProps {
+  externalStats?: Statistics;
+  hideDistribution?: boolean;
+  hideCountdown?: boolean;
+}
 
 const COUNTDOWN_SECOND = 1000;
 const DISTRIBUTION_FIXED_WIDTH = 12;
@@ -33,12 +39,12 @@ const getCountdownString = () => {
   return `${hours}:${minutes}:${seconds}`;
 }
 
-export function StatisticsView() {
+export function StatisticsView(props: StatisticsViewProps) {
   const [{isColorblindModeActive}] = useContext(GlobalSettingsContext);
 
-  const [{
-    distribution, currentStreak, maxStreak,
-  }] = useContext(StatisticsContext);
+  const globalStats = useContext(StatisticsContext)[0];
+  const stats = props.externalStats || globalStats;
+  const { distribution, currentStreak, maxStreak } = stats;
 
   const [countdown, setCountdown] = useState<string>(getCountdownString());
 
@@ -95,7 +101,7 @@ export function StatisticsView() {
         </div>
       </div>
 
-      <div className="w-100 h-100">
+      {!props.hideDistribution && <div className="w-100 h-100">
         <h5 className="mt-4"><b>Distribuição das tentativas por partida</b></h5>
         <p>Quantas vezes você usou cada quantidade de tentativas para acertar a palavra do dia desde que você começou a jogar o Letreco.</p>
 
@@ -122,12 +128,12 @@ export function StatisticsView() {
             ))
           }
         </div>
-      </div>
+      </div>}
 
-      <div className="d-flex text-center flex-column justify-content-center">
+      {!props.hideCountdown && <div className="d-flex text-center flex-column justify-content-center">
         <span>O próximo Letreco começa em</span>
         <h4>{ countdown }</h4>
-      </div>
+      </div>}
     </div>
   );
 };

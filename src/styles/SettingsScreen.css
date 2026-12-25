@@ -2,3 +2,44 @@
   max-height: 78vh;
   overflow: auto;
 }
+
+.backup-toggle {
+  cursor: pointer;
+  background-color: var(--background);
+  border: 2px solid var(--grey);
+  border-radius: 10px;
+  color: var(--black);
+  padding: 8px;
+
+  &.on {
+    color: var(--grey);
+  }
+}
+
+.bold-btn {
+  font-weight: bold;
+}
+
+.feedback {
+  padding: 16px;
+  color: var(--background);
+  border-radius: 8px;
+  margin-top: 20px;
+
+  &.success {
+    background-color: var(--success);
+  }
+
+  &.failure {
+    background-color: var(--failure);
+  }
+}
+
+.import-input {
+  padding: 6px;
+  background-color: var(--background);
+  color: var(--black);
+  border: 2px solid var(--grey);
+  border-radius: 10px;
+  margin-top: 6px;
+}

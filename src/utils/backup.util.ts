@@ -1,7 +1,7 @@
 import { Statistics } from "../hooks/useStatistics";
 import { getToday } from "./dailyword.util";
 
-const EXPORT_SEPARATOR = '# =============';
+const EXPORT_SEPARATOR = '=============';
 
 export function exportStatistics(statistics: Statistics) {
   const stringified = JSON.stringify(statistics);

@@ -50,7 +50,7 @@ function App() {
         <GlobalSettingsContext.Provider value={globalSettings}>
           <div className="app-container">
             <div className="d-none d-lg-flex button-desktop-container buttons-left">
-              {leftDesktopButtons.map((item) => (<Button className="button-desktop" {...item} />))}
+              {leftDesktopButtons.map((item) => (<Button key={item.label} className="button-desktop" {...item} />))}
             </div>
 
             <div className="game-container">
@@ -59,7 +59,7 @@ function App() {
             </div>
 
             <div className="d-none d-lg-flex button-desktop-container buttons-right">
-              {rightDesktopButtons.map((item) => (<Button className="button-desktop" {...item} />))}
+              {rightDesktopButtons.map((item) => (<Button key={item.label} className="button-desktop" {...item} />))}
             </div>
           </div>
 
