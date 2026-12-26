@@ -6,7 +6,9 @@ import Icon from "./Icon";
 import { OverlayContext } from "../hooks/useOverlay";
 
 function Overlay(props: OverlayProps) {
-  const [_, setOpenOverlay] = useContext(OverlayContext);
+  const setOpenOverlay = useContext(OverlayContext)[1];
+  const defaultClose = () => setOpenOverlay(null);
+  const onCloseClick = props.onCloseClick || defaultClose;
 
   return (
     <div className="overlay-screen">
@@ -22,7 +24,7 @@ function Overlay(props: OverlayProps) {
             </div>
 
             <div className="header-right">
-              <div onClick={() => setOpenOverlay(null)} className="header-close">
+              <div onClick={onCloseClick} className="header-close">
                 <Icon icon={<IconClose />} />
               </div>
             </div>

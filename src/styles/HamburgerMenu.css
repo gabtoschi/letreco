@@ -1,0 +1,6 @@
+.button-hamburger {
+  width: 100%;
+  font-weight: bold;
+  font-family: var(--montserrat);
+  margin-bottom: 16px;
+}

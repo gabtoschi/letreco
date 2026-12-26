@@ -287,6 +287,7 @@ function Game() {
         dailyWord={dailyWord}
         guesses={guesses}
         isGameWon={winState.isGameWon}
+        cursor={cursor}
         handleCloseScreen={handleEndGameScreenClose}
       />}
 

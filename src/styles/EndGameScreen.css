@@ -3,18 +3,30 @@
   overflow: auto;
 }
 
+.win-title {
+  color: var(--background);
+  padding: 8px;
+  border-radius: 8px;
+  font-size: 20px;
+  font-weight: 600;
+}
+
 .win-text {
-  color: var(--success);
+  background-color: var(--success);
 }
 
 .win-text.colorblind {
-  color: var(--success-cb);
+  background-color: var(--success-cb);
 }
 
 .lose-text {
-  color: var(--failure);
+  background-color: var(--failure);
 }
 
 .lose-text.colorblind {
-  color: var(--almost-cb);
+  background-color: var(--almost-cb);
+}
+
+.endgame-btn {
+  font-weight: 700;
 }

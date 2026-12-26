@@ -1,0 +1,19 @@
+.about-btn {
+  font-weight: 700;
+}
+
+.about-screen {
+  a {
+    color: var(--success);
+    font-weight: bold;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+}
+
+.human-made {
+  width: 40%;
+  margin-top: 12px;
+}

@@ -1,4 +1,4 @@
-import { GuessLetter } from './../models/game.model';
+import { GameCursor, GuessLetter } from './../models/game.model';
 
 const NORMAL_MODE_EMOJIS = {
   'right': '🟩',
@@ -13,14 +13,14 @@ export function getNormalEndGameMessage(
   edition: string,
   guesses: GuessLetter[][],
   isGameWon: boolean,
+  cursor: GameCursor,
 ): string {
-  let message = `${edition} (${isGameWon ? guesses.length : 'X'}/6) @MeuLetreco \n\n`;
+  const validGuesses = guesses.slice(0, cursor.guess + 1);
+  let message = `${edition} (${isGameWon ? cursor.guess + 1 : 'X'}/6) letr.eco.br \n\n`;
 
-  message += guesses.map(guess => {
+  message += validGuesses.map(guess => {
     return guess.map(letter => NORMAL_MODE_EMOJIS[letter.state]).join('') + '\n';
   }).join('');
-
-  message += '\njogue agora em gabtoschi.com/letreco';
 
   return message;
 }

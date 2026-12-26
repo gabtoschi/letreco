@@ -19,6 +19,9 @@ import IconLightbulb from "../icons/IconLightbulb";
 import IconInfo from "../icons/IconInfo";
 import IconInstagram from "../icons/IconInstagram";
 import { INSTAGRAM_URL } from "../utils";
+import NewsScreen from "./NewsScreen";
+import AboutScreen from "./AboutScreen";
+import HamburgerMenu from "./HamburgerMenu";
 
 function App() {
   const globalSettings = useGlobalSettings();
@@ -35,11 +38,10 @@ function App() {
   ];
 
   const rightDesktopButtons = [
-    {label: 'Novidades', icon: <IconLightbulb />, onClick: () => setOpenOverlay(null)},
-    {label: 'Sobre o Letreco', icon: <IconInfo />, onClick: () => setOpenOverlay(null)},
+    {label: 'Novidades', icon: <IconLightbulb />, onClick: () => setOpenOverlay('news')},
+    {label: 'Sobre o Letreco', icon: <IconInfo />, onClick: () => setOpenOverlay('about')},
     {label: 'Siga no Instagram', icon: <IconInstagram />, onClick: () => window.open(INSTAGRAM_URL, '_blank')},
   ];
-
 
   const isOnIframe = window.top !== window.self;
   if (isOnIframe) return (<IframeError />)
@@ -66,6 +68,9 @@ function App() {
           {openOverlay === 'howToPlay' && <HowToPlayScreen handleCloseScreen={closeOverlay} />}
           {openOverlay === 'statistics' && <StatisticsScreen handleCloseScreen={closeOverlay} />}
           {openOverlay === 'settings' && <SettingsScreen handleCloseScreen={closeOverlay} />}
+          {openOverlay === 'news' && <NewsScreen />}
+          {openOverlay === 'about' && <AboutScreen />}
+          {openOverlay === 'hamburger' && <HamburgerMenu />}
         </GlobalSettingsContext.Provider>
       </StatisticsContext.Provider>
     </OverlayContext.Provider>
