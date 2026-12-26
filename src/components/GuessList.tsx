@@ -17,7 +17,7 @@ function GuessList(props: GuessListProps) {
               {...letter}
               marginRight={letterIndex !== guess.length - 1}
               showCursor={guessIndex === cursor.guess && letterIndex === cursor.letter}
-              onCursorClick={letter.state === 'typing' ? () => onCursorClick(letterIndex) : undefined }
+              onCursorClick={['typing', 'wordlistError'].includes(letter.state) ? () => onCursorClick(letterIndex) : undefined }
             />
           ))}
         </div>

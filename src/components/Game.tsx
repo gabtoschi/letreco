@@ -28,11 +28,18 @@ const BUTTON_STATES_INIT: KeyboardButtonStates = {
   enter: false,
 }
 
-const updateKeyboardButtonStates = (cursor: GameCursor): KeyboardButtonStates => {
+const updateKeyboardButtonStates = (cursor: GameCursor, guesses: GuessLetter[][]): KeyboardButtonStates => {
+  let isCurrentGuessFull = false;
+  if (cursor.guess < GUESS_LIST_SIZE) {
+    const currentGuess = guesses[cursor.guess];
+    const count = currentGuess.filter((guess) => !!guess.letter).length;
+    isCurrentGuessFull = count === WORD_SIZE;
+  }
+
   return {
     letters: cursor.guess < GUESS_LIST_SIZE && cursor.letter < WORD_SIZE,
     back: cursor.guess < GUESS_LIST_SIZE && cursor.letter > 0,
-    enter: cursor.guess < GUESS_LIST_SIZE && cursor.letter === WORD_SIZE - 1,
+    enter: isCurrentGuessFull,
   }
 }
 
@@ -44,7 +51,7 @@ function Game() {
   }, setSavedGame] = useLocalStorage(SAVED_GAME_KEY, SAVED_GAME_INIT);
 
   const [buttonStates, setButtonStates] = useState<KeyboardButtonStates>(
-    updateKeyboardButtonStates(cursor)
+    updateKeyboardButtonStates(cursor, guesses)
   );
 
   if (savedDate !== getToday()) {
@@ -154,8 +161,10 @@ function Game() {
       letter: index,
     };
 
-    setSavedGame({ cursor: updatedCursor });
-    setButtonStates(updateKeyboardButtonStates(updatedCursor));
+    const updatedGuesses = updateGuessState(guesses, 'typing', cursor.guess);
+
+    setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
+    setButtonStates(updateKeyboardButtonStates(updatedCursor, updatedGuesses));
   }
 
   const handleKeyboardLetter = (letter: string) => {
@@ -169,7 +178,7 @@ function Game() {
     }
 
     setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
-    setButtonStates(updateKeyboardButtonStates(updatedCursor));
+    setButtonStates(updateKeyboardButtonStates(updatedCursor, updatedGuesses));
   }
 
   const handleKeyboardBack = () => {
@@ -180,12 +189,13 @@ function Game() {
       const updatedGuesses = updateGuessState(updateGuessLetter(guesses, '', updatedCursor), 'typing', cursor.guess);
 
       setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
-      setButtonStates(updateKeyboardButtonStates(updatedCursor));
+      setButtonStates(updateKeyboardButtonStates(updatedCursor, updatedGuesses));
 
     } else { // full cell, delete current letter, keep cursor
       const updatedGuesses = updateGuessState(updateGuessLetter(guesses, '', cursor), 'typing', cursor.guess);
 
       setSavedGame({ guesses: updatedGuesses });
+      setButtonStates(updateKeyboardButtonStates(cursor, updatedGuesses));
     }
   }
 
@@ -196,7 +206,7 @@ function Game() {
       const updatedGuesses = updateGuessState(guesses, 'wordlistError', cursor.guess);
 
       setSavedGame({ guesses: updatedGuesses });
-      setButtonStates(updateKeyboardButtonStates(cursor));
+      setButtonStates(updateKeyboardButtonStates(cursor, updatedGuesses));
 
       return;
     }
@@ -219,7 +229,7 @@ function Game() {
         winState: { isGameEnded: true, isGameWon: isRightGuess },
       });
 
-      setButtonStates(updateKeyboardButtonStates(updatedCursor));
+      setButtonStates(updateKeyboardButtonStates(updatedCursor, updatedGuesses));
 
       setTimeout(() => {
         setSavedGame({
@@ -247,7 +257,7 @@ function Game() {
         letterStates: newLetterStates,
       });
 
-      setButtonStates(updateKeyboardButtonStates(updatedCursor));
+      setButtonStates(updateKeyboardButtonStates(updatedCursor, updatedGuesses));
     }
   }
 

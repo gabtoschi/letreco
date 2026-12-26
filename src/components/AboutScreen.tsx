@@ -10,7 +10,7 @@ function AboutScreen() {
     <Overlay title="Sobre o jogo" icon={<IconInfo />} content={<div className="about-screen">
       <p>O <b>Letreco</b> é uma versão não-oficial em língua portuguesa do <a target="_blank" href="https://www.nytimes.com/games/wordle">Wordle</a>, jogo viral que hoje faz parte do The New York Times. O Letreco é <b>100% gratuito</b>, não teve nem terá anúncios e foi feito totalmente por humanos, <b>sem o uso de IA generativa</b>.</p>
 
-      <p>Criado em 2022 pelo game designer e programador <a target="_blank" href="https://gabtoschi.com/pt">Gabriel Toschi</a>, começou apenas como uma brincadeira entre amigos para se tornar um dos jogos virais mais conhecidos do Brasil.</p>
+      <p>Criado em 2022 pelo game designer e programador <a target="_blank" href="https://gabtoschi.com/pt">Gabriel Toschi</a>, começou apenas como uma brincadeira entre amigos até se tornar um dos jogos diários mais conhecidos do Brasil.</p>
 
       <Button
         className='mb-2 about-btn'
