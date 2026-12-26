@@ -35,3 +35,32 @@
 .icon {
   display: flex;
 }
+
+.image-bg {
+  z-index: -99;
+  display: none;
+
+  @media (min-width: 768px) {
+    display: block;
+    position: fixed;
+    left: -5%;
+    bottom: -5%;
+    width: 110%;
+  }
+
+  @media (min-width: 1200px) {
+    display: block;
+    position: fixed;
+    left: -5%;
+    bottom: -15%;
+    width: 110%;
+  }
+
+  @media (min-width: 1700px) {
+    display: block;
+    position: fixed;
+    left: -5%;
+    bottom: -30%;
+    width: 110%;
+  }
+}

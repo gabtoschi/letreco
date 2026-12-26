@@ -71,6 +71,8 @@ function App() {
           {openOverlay === 'news' && <NewsScreen />}
           {openOverlay === 'about' && <AboutScreen />}
           {openOverlay === 'hamburger' && <HamburgerMenu />}
+
+          <img className="image-bg" alt='Letreco' src='/letreco/bg-light.svg' />
         </GlobalSettingsContext.Provider>
       </StatisticsContext.Provider>
     </OverlayContext.Provider>
