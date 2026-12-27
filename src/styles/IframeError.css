@@ -1,0 +1,25 @@
+.iframe {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  padding: 20px;
+
+  background-color: var(--failure);
+  color: var(--background);
+  font-family: var(--montserrat);
+
+  h5 {
+    font-size: 40px;
+  }
+
+  p, a {
+    font-size: 20px;
+  }
+
+  a {
+    color: var(--background);
+    font-weight: 800;
+  }
+}
