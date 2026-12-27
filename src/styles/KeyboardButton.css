@@ -2,6 +2,7 @@
   border: solid 1px var(--black);
   border-radius: 6px;
   background-color: var(--background);
+  color: var(--black);
 }
 
 .letter-button {
@@ -69,6 +70,9 @@
 
   &.colorblind {
     background-color: var(--almost-cb);
+    border-style: dashed;
+    border-width: 3px;
+    border-color: var(--black);
 
     &:disabled {
       background-color: var(--almost-cb-disabled);

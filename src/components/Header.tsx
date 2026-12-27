@@ -7,9 +7,11 @@ import { OverlayContext } from '../hooks/useOverlay';
 import IconBarChart from '../icons/IconBarChart';
 import IconMenu from '../icons/IconMenu';
 import { INSTAGRAM_URL } from '../utils';
+import { GlobalSettingsContext } from '../hooks/useGlobalSettings';
 
 function Header() {
-  const [_, setOpenOverlay] = useContext(OverlayContext);
+  const setOpenOverlay = useContext(OverlayContext)[1];
+  const {isDarkModeActive} = useContext(GlobalSettingsContext)[0];
 
   return (
     <div className="mt-3 mb-4 d-flex align-items-center justify-content-around">
@@ -29,7 +31,11 @@ function Header() {
         </button>
       </div>
 
-      <img className='app-logo mt-2 mb-2' alt="Letreco" src="letreco/brand/letreco-h.png" />
+      <img
+        className='app-logo mt-2 mb-2'
+        alt="Letreco"
+        src={`letreco/brand/letreco-h${isDarkModeActive ? '-dark' : ''}.png`}
+      />
 
       <div className='d-flex d-lg-none'>
         <button

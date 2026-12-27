@@ -1,7 +1,6 @@
 import GuessLetterView from "./GuessLetterView";
 import Overlay from "./Overlay";
 import '../styles/HowToPlayScreen.css';
-import Button from "./Button";
 import { getRandomInt } from "../utils";
 import { GuessLetterState, OverlayScreenProps } from "../models";
 import { useContext } from "react";

@@ -5,10 +5,12 @@ const GLOBAL_SETTINGS_KEY = 'globalSettings';
 
 export interface GlobalSettings {
   isColorblindModeActive: boolean;
+  isDarkModeActive: boolean;
 }
 
 const GlobalSettingsInitialValue: GlobalSettings = {
   isColorblindModeActive: false,
+  isDarkModeActive: false,
 }
 
 export type GlobalSettingsHook = [GlobalSettings, (newSettings: Partial<GlobalSettings>) => void];

@@ -17,17 +17,23 @@
   --almost: #D6A441;
   --almost-disabled: rgb(from var(--almost) r g b / var(--alpha));
 
-  --success-cb: #2271b2;
+  --success-cb: #357EAF;
   --success-cb-disabled: rgb(from var(--success-cb) r g b / var(--alpha));
-  --failure-cb: #1d1d1d;
+  --failure-cb: #605854;
   --failure-cb-disabled: rgb(from var(--failure-cb) r g b / var(--alpha));
-  --almost-cb: #d55e00;
+  --almost-cb: #D66D00;
   --almost-cb-disabled: rgb(from var(--almost-cb) r g b / var(--alpha));
+}
+
+.app-dark {
+  --background: #332D2A;
+  --black: #FFFCF2;
 }
 
 body {
   font-family: var(--roboto);
   background-color: var(--background);
+  color: var(--black);
 }
 
 * {

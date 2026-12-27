@@ -22,10 +22,21 @@ import { INSTAGRAM_URL } from "../utils";
 import NewsScreen from "./NewsScreen";
 import AboutScreen from "./AboutScreen";
 import HamburgerMenu from "./HamburgerMenu";
+import { useEffect } from "react";
 
 function App() {
   const globalSettings = useGlobalSettings();
   const statistics = useStatistics();
+
+  const isColorblindModeActive = globalSettings[0].isColorblindModeActive;
+  const isDarkModeActive = globalSettings[0].isDarkModeActive;
+
+  useEffect(() => {
+    const body = document.getElementById('letreco-body');
+    if (!body) return;
+    if (isDarkModeActive) body.classList.add('app-dark');
+    if (!isDarkModeActive) body.classList.remove('app-dark');
+  }, [isDarkModeActive]);
 
   const overlay = useOverlay();
   const [openOverlay, setOpenOverlay] = overlay;
@@ -50,7 +61,7 @@ function App() {
     <OverlayContext.Provider value={overlay}>
       <StatisticsContext.Provider value={statistics}>
         <GlobalSettingsContext.Provider value={globalSettings}>
-          <div className="app-container">
+          <div className={`app-container`}>
             <div className="d-none d-lg-flex button-desktop-container buttons-left">
               {leftDesktopButtons.map((item) => (<Button key={item.label} className="button-desktop" {...item} />))}
             </div>
@@ -72,7 +83,11 @@ function App() {
           {openOverlay === 'about' && <AboutScreen />}
           {openOverlay === 'hamburger' && <HamburgerMenu />}
 
-          <img className="image-bg" alt='Letreco' src='/letreco/bg-light.svg' />
+          <img
+            className="image-bg"
+            alt='Letreco'
+            src={`/letreco/brand/footer${isColorblindModeActive ? '-cb': ''}.svg`}
+          />
         </GlobalSettingsContext.Provider>
       </StatisticsContext.Provider>
     </OverlayContext.Provider>

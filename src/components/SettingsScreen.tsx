@@ -20,6 +20,7 @@ function SettingsScreen({
 }: OverlayScreenProps) {
   const [{
     isColorblindModeActive,
+    isDarkModeActive,
   }, setGlobalSettings] = useContext(GlobalSettingsContext);
   const [statistics, setStatistics] = useContext(StatisticsContext);
 
@@ -95,10 +96,10 @@ function SettingsScreen({
       <h5><b>Modos de cor</b></h5>
 
       <div className="d-flex align-items-center justify-content-between mb-2">
-        <span>Modo escuro {getActiveString(isColorblindModeActive)}</span>
+        <span>Modo escuro {getActiveString(isDarkModeActive)}</span>
         <Switch
-          state={isColorblindModeActive}
-          onClick={() => {setGlobalSettings({ isColorblindModeActive: !isColorblindModeActive })}}
+          state={isDarkModeActive}
+          onClick={() => {setGlobalSettings({ isDarkModeActive: !isDarkModeActive })}}
         />
       </div>
 
