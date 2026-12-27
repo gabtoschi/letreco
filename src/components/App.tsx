@@ -1,4 +1,4 @@
-import Game from "./Game";
+import Game, { SAVED_GAME_INIT, SAVED_GAME_KEY } from "./Game";
 import Header from "./Header";
 import "../styles/App.css";
 import {
@@ -18,15 +18,24 @@ import IconSettings from "../icons/IconSettings";
 import IconLightbulb from "../icons/IconLightbulb";
 import IconInfo from "../icons/IconInfo";
 import IconInstagram from "../icons/IconInstagram";
-import { INSTAGRAM_URL } from "../utils";
+import { GUESS_LIST_SIZE, INSTAGRAM_URL } from "../utils";
 import NewsScreen from "./NewsScreen";
 import AboutScreen from "./AboutScreen";
 import HamburgerMenu from "./HamburgerMenu";
 import { useEffect } from "react";
+import { SavedDailyGame } from "../models";
+import { useLocalStorage } from "../hooks/useLocalStorage";
+
+const checkDataSafety = (savedGame: SavedDailyGame) => {
+  if (savedGame.guesses.length !== GUESS_LIST_SIZE) return false;
+  if (!savedGame.cursor) return false;
+  return true;
+}
 
 function App() {
   const globalSettings = useGlobalSettings();
   const statistics = useStatistics();
+  const [savedGame, setSavedGame] = useLocalStorage(SAVED_GAME_KEY, SAVED_GAME_INIT);
 
   const isColorblindModeActive = globalSettings[0].isColorblindModeActive;
   const isDarkModeActive = globalSettings[0].isDarkModeActive;
@@ -56,6 +65,12 @@ function App() {
 
   const isOnIframe = window.top !== window.self;
   if (isOnIframe) return (<IframeError />)
+
+  const isDataSafe = checkDataSafety(savedGame);
+  if (!isDataSafe) {
+    setSavedGame(SAVED_GAME_INIT);
+    return <div></div>
+  }
 
   return (
     <OverlayContext.Provider value={overlay}>
