@@ -38,7 +38,7 @@ const updateKeyboardButtonStates = (cursor: GameCursor, guesses: GuessLetter[][]
 
   return {
     letters: cursor.guess < GUESS_LIST_SIZE && cursor.letter < WORD_SIZE,
-    back: cursor.guess < GUESS_LIST_SIZE && cursor.letter > 0,
+    back: cursor.guess < GUESS_LIST_SIZE,
     enter: isCurrentGuessFull,
   }
 }
@@ -156,6 +156,8 @@ function Game() {
   }
 
   const handleCursorClick = (index: number) => {
+    if (winState.isGameEnded) return;
+
     const updatedCursor: GameCursor = {
       guess: cursor.guess,
       letter: index,
@@ -185,7 +187,10 @@ function Game() {
     if (winState.isGameEnded) return;
 
     if (cursor.letter === WORD_SIZE || guesses[cursor.guess][cursor.letter].letter === '') { // empty cell, delete previous letter, move cursor previous
-      const updatedCursor: GameCursor = { ...cursor, letter: cursor.letter - 1 };
+      let newLetterCursor = cursor.letter - 1;
+      if (newLetterCursor < 0) newLetterCursor = 0;
+      const updatedCursor: GameCursor = { ...cursor, letter: newLetterCursor };
+
       const updatedGuesses = updateGuessState(updateGuessLetter(guesses, '', updatedCursor), 'typing', cursor.guess);
 
       setSavedGame({ guesses: updatedGuesses, cursor: updatedCursor });
