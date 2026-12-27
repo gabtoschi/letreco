@@ -19,8 +19,8 @@ function Overlay(props: OverlayProps) {
         <div className='overlay p-4'>
           <div className="overlay-header">
             <div className="header-left">
-              {!!props.title && <img alt="Letreco" className="header-logo-v" src={`letreco/brand/letreco-v${isDarkModeActive ? '-dark' : ''}.png`} />}
-              {!props.title && <img alt="Letreco" className="header-logo-h" src={`letreco/brand/letreco-h${isDarkModeActive ? '-dark' : ''}.png`} />}
+              {!!props.title && <img alt="Letreco" className="header-logo-v" src={`/letreco/brand/letreco-v${isDarkModeActive ? '-dark' : ''}.png`} />}
+              {!props.title && <img alt="Letreco" className="header-logo-h" src={`/letreco/brand/letreco-h${isDarkModeActive ? '-dark' : ''}.png`} />}
 
               {props.icon && <div className="header-icon"><Icon icon={props.icon} /></div>}
               {props.title && <h5 className="header-title">{props.title}</h5>}

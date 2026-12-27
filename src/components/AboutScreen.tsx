@@ -33,7 +33,7 @@ function AboutScreen() {
       </ul>
 
       <div className="d-flex justify-content-center">
-        <img className="human-made" alt='Feito por Humanos' src={`letreco/humanmade${isDarkModeActive ? '-dark' : ''}.png`} />
+        <img className="human-made" alt='Feito por Humanos' src={`/letreco/humanmade${isDarkModeActive ? '-dark' : ''}.png`} />
       </div>
     </div>} />
   )
